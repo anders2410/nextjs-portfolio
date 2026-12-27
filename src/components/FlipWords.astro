@@ -1,0 +1,40 @@
+---
+type Props = { words: string[]; interval?: number }
+
+const { words, interval = 2200 } = Astro.props
+---
+
+<flip-words class="relative inline-block" data-words={JSON.stringify(words)} data-interval={interval}>
+  <span class="gradient-text inline-block font-semibold">{words[0]}</span>
+</flip-words>
+
+<script>
+  const timing: KeyframeAnimationOptions = { duration: 300, easing: 'ease', fill: 'both' }
+  const shown = { opacity: 1, transform: 'none', filter: 'blur(0px)' }
+  const below = { opacity: 0, transform: 'translateY(10px)', filter: 'blur(6px)' }
+  const above = { opacity: 0, transform: 'translateY(-10px)', filter: 'blur(6px)' }
+
+  class FlipWords extends HTMLElement {
+    #timer?: number
+
+    connectedCallback() {
+      const word = this.querySelector('span')!
+      const words: string[] = JSON.parse(this.dataset.words!)
+      let i = 0
+
+      word.animate([below, shown], timing)
+      this.#timer = window.setInterval(async () => {
+        await word.animate([shown, above], timing).finished
+        i = (i + 1) % words.length
+        word.textContent = words[i]
+        word.animate([below, shown], timing)
+      }, Number(this.dataset.interval))
+    }
+
+    disconnectedCallback() {
+      window.clearInterval(this.#timer)
+    }
+  }
+
+  customElements.define('flip-words', FlipWords)
+</script>

@@ -1,6 +1,6 @@
 # Portfolio
 
-Next.js (App Router) / Tailwind CSS / TypeScript.
+Astro / Tailwind CSS / TypeScript.
 
 ```sh
 pnpm install

@@ -1,0 +1,10 @@
+---
+type Props = { id: string; title: string }
+
+const { id, title } = Astro.props
+---
+
+<section id={id} class="reveal border-t border-line py-20">
+  <h2 class="mb-10 font-mono text-sm text-accent">{title}</h2>
+  <slot />
+</section>
