@@ -31,65 +31,84 @@ const icons: Record<string, string> = {
   'Claude Code': siClaude.path,
 }
 
-const stack = ['TypeScript', 'Vite', 'Nitro', 'Prisma', 'PostgreSQL', 'Python', 'Docker', 'GitHub Actions', 'Google Cloud', 'Claude Code']
+const useNow = ['TypeScript', 'Vite', 'Nitro', 'Prisma', 'PostgreSQL', 'Python', 'Docker', 'GitHub Actions', 'Google Cloud', 'Claude Code', 'Orca']
+const haveUsed = ['React', 'Vue.js', 'Next.js', 'Java', 'Cypress', 'Vitest']
 
-const bento = [
+const ai = [
   {
-    name: 'Frontend',
-    text: 'My home turf. I build fast, intuitive interfaces with Vite, Nitro, TypeScript and Prisma at Hakio, and have shipped production code in both React and Vue. I keep up with the tooling around it, from Next.js to Vitest.',
-    chips: ['TypeScript', 'React', 'Vue.js', 'Next.js', 'Vite', 'Nitro', 'Prisma', 'Vitest'],
-    span: 'md:col-span-2',
+    name: 'Haki',
+    text: 'I work on our AI agent, which knows Hakio, performs actions, and helps customers get even more value out of the platform.',
   },
   {
-    name: 'Backend',
-    text: 'Reliable, scalable services in TypeScript and Python on PostgreSQL. Java is where I started, and it still shapes how I think about types and structure.',
-    chips: ['TypeScript', 'Python', 'PostgreSQL', 'Java'],
-    span: '',
+    name: 'In the team',
+    text: 'I test new tools and patterns early and bring in the ones that hold up. I drove our adoption of Orca, a workspace for running several coding agents in parallel.',
   },
   {
-    name: 'DevOps',
-    text: 'I own the path to production: containers with Docker, automated pipelines in GitHub Actions, and infrastructure on Google Cloud Platform. Cypress covers the browser tests.',
-    chips: ['Docker', 'GitHub Actions', 'Google Cloud', 'Cypress'],
-    span: '',
+    name: 'With colleagues',
+    text: 'I help others build the same skills.',
+  },
+]
+
+const caseStudies = [
+  {
+    name: 'Haki: an AI agent that knows Hakio',
+    parts: [
+      {
+        label: 'The idea',
+        text: 'Fashion brands use Hakio to plan budgets, demand and buying in one place, so they buy less and sell more. Haki is the platform’s AI agent, there to help customers get even more value out of it.',
+      },
+      {
+        label: 'What it does',
+        text: 'Haki knows Hakio. A customer can pick a prompt, such as monthly revenue, and Haki draws the number, chart or table. It can also perform actions, not only answer questions.',
+      },
+      {
+        label: 'My part',
+        text: 'I work on the architecture that lets Haki scale and fit in with the rest of the platform.',
+      },
+    ],
   },
   {
-    name: 'Leadership',
-    text: 'As Team Lead I set technical direction and keep the team shipping, while staying hands-on in the code. Lifelong learning is the part of the job I value most, so I treat it as a team habit, not just a personal one.',
-    chips: ['Team Lead', 'Technical Leadership'],
-    span: 'md:col-span-2',
-  },
-  {
-    name: 'AI & Claude Code',
-    text: 'I drive the AI agenda at Hakio and am a frontrunner in how we adopt and use it. My focus is weaving AI deeply into existing workflows and making success with it repeatable, not a one-off. I use it to keep learning and to level up myself and my colleagues.',
-    chips: ['Claude Code', 'AI workflows', 'Team enablement'],
-    span: 'md:col-span-3',
+    name: 'One data pipeline for many fashion brands',
+    parts: [
+      {
+        label: 'Problem',
+        text: 'Hakio reads from the systems brands already run, such as ERP, warehouse and e-commerce. All of that data has to land in PostgreSQL in a form the platform can rely on.',
+      },
+      { label: 'My part', text: 'I am the main engineer on the pipeline.' },
+    ],
   },
 ]
 
 const experience: TimelineItem[] = [
   {
+    role: 'Principal Engineer',
+    org: 'Hakio',
+    period: 'Sep 2026 – present',
+    text: 'I grew into this role from software engineer and team lead, while Hakio went from 12 to 35 people. My role spans backend, software architecture, DevOps and scaling on Google Cloud. I also work on the Haki AI agent, own the data pipeline that brings customer data into PostgreSQL, and lead the expansion of AI across the company.',
+  },
+  {
     role: 'Team Lead',
     org: 'Hakio',
-    period: 'Dec 2025 – present',
-    text: 'Team and technical leadership, and driving the AI agenda across the company.',
+    period: 'Dec 2025 – Sep 2026',
+    text: 'Team and technical leadership.',
   },
   {
     role: 'Software Engineer',
     org: 'Hakio',
     period: 'Oct 2023 – Dec 2025',
-    text: 'Built and maintained a high-performance web app that helps customers manage inventory and streamline planning. Full stack, plus DevOps on Docker, GitHub Actions and Google Cloud.',
+    text: 'Built and maintained the web app fashion brands use to plan budgets, demand and buying. Full stack, plus DevOps on Docker, GitHub Actions and Google Cloud.',
   },
   {
     role: 'Frontend Developer',
     org: 'Raptor Services',
     period: 'Aug 2022 – Oct 2023',
-    text: 'Frontend solutions in TypeScript and Vue.js for a company building personalized customer experiences.',
+    text: 'Built frontend solutions in TypeScript and Vue.js for personalized customer experiences.',
   },
   {
     role: 'Full-stack Developer',
     org: 'Styrelsen for It og Læring',
     period: 'Sep 2020 – Aug 2022',
-    text: 'Agile team on React, TypeScript, Cypress, Java and PostgreSQL. Mostly frontend, backend whenever needed.',
+    text: 'Worked mostly on frontend in an agile team using React, TypeScript, Cypress, Java and PostgreSQL.',
   },
 ]
 
@@ -100,6 +119,21 @@ const Section = ({ id, title, children }: { id: string; title: string; children:
     <h2 className="mb-10 font-mono text-sm text-accent">{title}</h2>
     {children}
   </section>
+)
+
+const Chips = ({ items }: { items: string[] }) => (
+  <ul className="flex flex-wrap gap-2 font-mono text-xs text-muted">
+    {items.map((c) => (
+      <li key={c} className="flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1">
+        {icons[c] && (
+          <svg viewBox="0 0 24 24" aria-hidden className="size-3.5 fill-current opacity-70">
+            <path d={icons[c]} />
+          </svg>
+        )}
+        {c}
+      </li>
+    ))}
+  </ul>
 )
 
 export default function Home() {
@@ -115,11 +149,22 @@ export default function Home() {
               <br />
               Holt Knudsen
             </h1>
-            <p className="mt-6 max-w-md text-xl text-muted">
-              Software Engineer &amp; Team Lead at Hakio, based in Aarhus.
+            <p className="mt-6 max-w-xl text-xl">
+              Principal Engineer in Aarhus, at{' '}
+              <a href="https://hakio.com" className="underline underline-offset-4 hover:text-accent">
+                Hakio
+              </a>
+              , the planning platform built for fashion brands.
             </p>
-            <p className="mt-2 text-xl text-muted">
-              Building with <FlipWords words={stack} />
+            <p className="mt-4 max-w-xl leading-relaxed text-muted">
+              I joined Hakio as a software engineer when it was a 12-person startup. Today we are 35,
+              and I have grown into a leading technical role. I have done many things along the way:
+              heavy backend work, software architecture, DevOps, scaling on Google Cloud, the web app
+              fashion brands plan with, and leading the team. Right now a big part of my work is AI,
+              both our agent Haki and helping colleagues get real use out of the tools.
+            </p>
+            <p className="mt-4 text-xl text-muted">
+              Building with <FlipWords words={useNow} />
             </p>
             <nav className="mt-10 flex flex-wrap gap-3">
               {links.map((l) => (
@@ -145,42 +190,63 @@ export default function Home() {
       </div>
 
       <main className="mx-auto max-w-5xl px-6">
-        <Section id="technologies" title="01 / technologies">
+        <Section id="ai" title="01 / ai">
           <p className="mb-10 max-w-prose text-lg leading-relaxed text-muted">
-            A full-stack toolbox with a frontend core. These are the tools I work with day to day.
+            I lead the expansion of AI at Hakio, from the agent we build to the way we work.
           </p>
           <div className="grid gap-4 md:grid-cols-3">
-            {bento.map((b) => (
-              <div
-                key={b.name}
-                className={`flex flex-col justify-between gap-8 rounded-2xl border border-line bg-card p-6 transition-colors hover:border-accent ${b.span}`}
-              >
-                <div>
-                  <h3 className="mb-2 text-xl font-semibold">{b.name}</h3>
-                  <p className="text-muted">{b.text}</p>
-                </div>
-                <ul className="flex flex-wrap gap-2 font-mono text-xs text-muted">
-                  {b.chips.map((c) => (
-                    <li key={c} className="flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1">
-                      {icons[c] && (
-                        <svg viewBox="0 0 24 24" aria-hidden className="size-3.5 fill-current opacity-70">
-                          <path d={icons[c]} />
-                        </svg>
-                      )}
-                      {c}
-                    </li>
-                  ))}
-                </ul>
+            {ai.map((a) => (
+              <div key={a.name} className="rounded-2xl border border-line bg-card p-6 transition-colors hover:border-accent">
+                <h3 className="mb-2 text-xl font-semibold">{a.name}</h3>
+                <p className="text-muted">{a.text}</p>
               </div>
             ))}
           </div>
         </Section>
 
-        <Section id="experience" title="02 / experience">
+        <Section id="case-studies" title="02 / case studies">
+          <p className="mb-10 max-w-prose text-lg leading-relaxed text-muted">
+            These are two examples from a broader role at Hakio, which also covers backend, software
+            architecture, DevOps, cloud scaling, the customer web app and team leadership.
+          </p>
+          <div className="grid gap-4 md:grid-cols-2">
+            {caseStudies.map((c) => (
+              <article key={c.name} className="rounded-2xl border border-line bg-card p-6 transition-colors hover:border-accent">
+                <h3 className="mb-6 text-2xl font-semibold">{c.name}</h3>
+                <dl className="space-y-4">
+                  {c.parts.map((p) => (
+                    <div key={p.label}>
+                      <dt className="mb-1 font-mono text-sm text-accent">{p.label}</dt>
+                      <dd className="text-muted">{p.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="experience" title="03 / experience">
           <Timeline items={experience} />
         </Section>
 
-        <Section id="about" title="03 / about">
+        <Section id="technologies" title="04 / technologies">
+          <p className="mb-10 max-w-prose text-lg leading-relaxed text-muted">
+            I started in frontend. Today my work leans heavily on backend, architecture and cloud.
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="mb-3 text-xl font-semibold">Use now</h3>
+              <Chips items={useNow} />
+            </div>
+            <div>
+              <h3 className="mb-3 text-xl font-semibold">Have used</h3>
+              <Chips items={haveUsed} />
+            </div>
+          </div>
+        </Section>
+
+        <Section id="about" title="05 / about">
           <div className="flex flex-col gap-10 md:flex-row md:items-start md:gap-16">
             <div className="max-w-prose">
               <p className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
@@ -212,11 +278,14 @@ export default function Home() {
           </div>
         </Section>
 
-        <footer className="border-t border-line py-10 text-center text-muted">
-          <a href="mailto:andhk11@gmail.com" className="text-lg hover:text-accent">
+        <Section id="contact" title="06 / contact">
+          <p className="max-w-prose text-lg leading-relaxed text-muted">
+            Have an AI or data project you want help with, or just want to compare notes? Write to me.
+          </p>
+          <a href="mailto:andhk11@gmail.com" className="mt-6 inline-block text-2xl font-semibold hover:text-accent">
             andhk11@gmail.com
           </a>
-        </footer>
+        </Section>
       </main>
     </>
   )
