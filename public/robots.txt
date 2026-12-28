@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anders-holt-portfolio.vercel.app/sitemap-index.xml
