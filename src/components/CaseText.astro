@@ -1,0 +1,19 @@
+---
+type Props = { name: string; parts: { label: string; text: string }[]; columns?: boolean }
+
+const { name, parts, columns = false } = Astro.props
+---
+
+<div>
+  <h3 class="text-3xl font-semibold tracking-tight">{name}</h3>
+  <dl class:list={['mt-6 grid gap-6', columns && 'md:grid-cols-2 md:gap-12']}>
+    {
+      parts.map((p) => (
+        <div>
+          <dt class="mb-1 font-mono text-sm text-accent">{p.label}</dt>
+          <dd class="text-lg leading-relaxed text-muted">{p.text}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>

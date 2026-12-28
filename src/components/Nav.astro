@@ -1,0 +1,19 @@
+---
+const sections = [
+  { label: 'Work', href: '#work' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'About', href: '#about' },
+]
+---
+
+<div class="sticky top-0 z-10 border-b border-line bg-bg/80 backdrop-blur">
+  <nav aria-label="Main" class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-6 text-sm">
+    <a href="#top" class="hidden font-semibold hover:text-accent sm:block">Anders Holt Knudsen</a>
+    <div class="flex flex-1 items-center justify-between gap-5 sm:flex-none sm:gap-7">
+      {sections.map((s) => <a href={s.href} class="py-2 text-muted transition-colors hover:text-fg">{s.label}</a>)}
+      <a href="#contact" class="rounded-full bg-fg px-4 py-1.5 font-medium whitespace-nowrap text-bg transition-opacity hover:opacity-80">
+        Work with me
+      </a>
+    </div>
+  </nav>
+</div>
