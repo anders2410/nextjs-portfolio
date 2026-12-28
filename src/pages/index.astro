@@ -5,7 +5,6 @@ import profile from '../assets/profile-picture-1.png'
 import CaseText from '../components/CaseText.astro'
 import Chips from '../components/Chips.astro'
 import FlipWords from '../components/FlipWords.astro'
-import HakiDemo from '../components/HakiDemo.astro'
 import Nav from '../components/Nav.astro'
 import PipelineDiagram from '../components/PipelineDiagram.astro'
 import Section from '../components/Section.astro'
@@ -97,13 +96,12 @@ const person = {
         architecture, DevOps, cloud scaling, the customer web app and team leadership.
       </p>
       <div class="space-y-24">
-        <article class="grid gap-10 md:grid-cols-2 md:gap-12">
+        <article>
           <CaseText {...haki} />
-          <HakiDemo />
         </article>
 
         <article class="space-y-10">
-          <CaseText {...pipeline} columns />
+          <CaseText {...pipeline} />
           <PipelineDiagram />
         </article>
 
