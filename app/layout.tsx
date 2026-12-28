@@ -6,7 +6,7 @@ const sans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains-mono' })
 
 const description =
-  'Software Engineer & Team Lead at Hakio, based in Aarhus. A collection of my work and experience.'
+  'Principal Engineer in Aarhus, at Hakio, the planning platform built for fashion brands.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://anders-holt-portfolio.vercel.app'),
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Anders Holt Knudsen',
     description,
-    images: ['/img/website_preview.png'],
+    images: [{ url: '/img/link-preview.png', width: 1200, height: 630, alt: 'Anders Holt Knudsen, Principal Engineer at Hakio' }],
   },
 }
 
