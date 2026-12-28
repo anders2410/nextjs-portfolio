@@ -1,8 +1,10 @@
+import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, fontProviders } from 'astro/config'
 
 export default defineConfig({
   site: 'https://anders-holt-portfolio.vercel.app',
+  integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
   fonts: [
     {
