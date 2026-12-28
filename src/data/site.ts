@@ -32,50 +32,34 @@ export const icons: Record<string, string> = {
 export const useNow = ['TypeScript', 'Vite', 'Nitro', 'Prisma', 'PostgreSQL', 'Python', 'Docker', 'GitHub Actions', 'Google Cloud', 'Claude Code', 'Orca']
 export const haveUsed = ['React', 'Vue.js', 'Next.js', 'Java', 'Cypress', 'Vitest']
 
-export const ai = [
-  {
-    name: 'Haki',
-    text: 'I work on our AI agent, which knows Hakio, performs actions, and helps customers get even more value out of the platform.',
-  },
-  {
-    name: 'In the team',
-    text: 'I test new tools and patterns early and bring in the ones that hold up. I drove our adoption of Orca, a workspace for running several coding agents in parallel.',
-  },
-  {
-    name: 'With colleagues',
-    text: 'I help others build the same skills.',
-  },
-]
+export const haki = {
+  name: 'Haki: an AI agent that knows Hakio',
+  parts: [
+    {
+      label: 'The idea',
+      text: 'Fashion brands use Hakio to plan budgets, demand and buying in one place, so they buy less and sell more. Haki is the platform’s AI agent, there to help customers get even more value out of it.',
+    },
+    {
+      label: 'What it does',
+      text: 'Haki knows Hakio. A customer can pick a prompt, such as monthly revenue, and Haki draws the number, chart or table. It can also perform actions, not only answer questions.',
+    },
+    {
+      label: 'My part',
+      text: 'I work on the architecture that lets Haki scale and fit in with the rest of the platform.',
+    },
+  ],
+}
 
-export const caseStudies = [
-  {
-    name: 'Haki: an AI agent that knows Hakio',
-    parts: [
-      {
-        label: 'The idea',
-        text: 'Fashion brands use Hakio to plan budgets, demand and buying in one place, so they buy less and sell more. Haki is the platform’s AI agent, there to help customers get even more value out of it.',
-      },
-      {
-        label: 'What it does',
-        text: 'Haki knows Hakio. A customer can pick a prompt, such as monthly revenue, and Haki draws the number, chart or table. It can also perform actions, not only answer questions.',
-      },
-      {
-        label: 'My part',
-        text: 'I work on the architecture that lets Haki scale and fit in with the rest of the platform.',
-      },
-    ],
-  },
-  {
-    name: 'One data pipeline for many fashion brands',
-    parts: [
-      {
-        label: 'Problem',
-        text: 'Hakio reads from the systems brands already run, such as ERP, warehouse and e-commerce. All of that data has to land in PostgreSQL in a form the platform can rely on.',
-      },
-      { label: 'My part', text: 'I am the main engineer on the pipeline.' },
-    ],
-  },
-]
+export const pipeline = {
+  name: 'One data pipeline for many fashion brands',
+  parts: [
+    {
+      label: 'Problem',
+      text: 'Hakio reads from the systems brands already run, such as ERP, warehouse and e-commerce. All of that data has to land in PostgreSQL in a form the platform can rely on.',
+    },
+    { label: 'My part', text: 'I am the main engineer on the pipeline.' },
+  ],
+}
 
 export const experience: TimelineItem[] = [
   {
